@@ -26,6 +26,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/custom.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: FolioOne
@@ -68,7 +69,7 @@
     </div>
   </header>
 
-  <main class="main">
+ <main class="main">
 
     <!-- Services Section -->
     <section id="services" class="services section">
@@ -218,12 +219,57 @@
 
         </div>
 
+        <!-- Medijos įrašai (lentelės eilutėje) -->
+        <div class="row justify-content-center g-5 mt-0">
+          <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-panel">
+              <div class="table-responsive">
+                <table class="service-table media-table">
+                  <caption>Medijos įrašai</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Vaizdo įrašas</th>
+                      <th scope="col">YouTube įrašas</th>
+                      <th scope="col">Garso įrašas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Vaizdo įrašas">
+                        <video class="service-media" controls preload="metadata" aria-label="Žmogus rašo kompiuterio klaviatūra">
+                          <source src="assets/media/typing.mp4" type="video/mp4">
+                          Jūsų naršyklė nepalaiko &lt;video&gt; žymės.
+                        </video>
+                      </td>
+                      <td data-label="YouTube įrašas">
+                        <div class="ratio ratio-16x9 service-media">
+                          <iframe src="https://www.youtube.com/embed/BoUVIhtqjAw"
+                                  title="YouTube vaizdo įrašas"
+                                  loading="lazy"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  referrerpolicy="strict-origin-when-cross-origin"
+                                  allowfullscreen></iframe>
+                        </div>
+                      </td>
+                      <td data-label="Garso įrašas">
+                        <audio class="w-100" controls preload="metadata">
+                          <source src="assets/media/clock tick.mp3" type="audio/mpeg">
+                          Jūsų naršyklė nepalaiko &lt;audio&gt; žymės.
+                        </audio>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section><!-- /Services Section -->
 
   </main>
-
   <footer id="footer" class="footer">
 
     <div class="container">
