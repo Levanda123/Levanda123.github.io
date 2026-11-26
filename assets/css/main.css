@@ -1698,6 +1698,123 @@ section,
   }
 }
 
+.services .service-panel {
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  padding: 2rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+  transition: all 0.4s ease;
+}
+
+.services .service-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background-color: var(--accent-color);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.services .service-panel:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+}
+
+.services .service-panel:hover::before {
+  transform: scaleY(1);
+}
+
+.services .service-panel h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: var(--heading-color);
+}
+
+.services .service-panel ul,
+.services .service-panel ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.services .service-panel li {
+  margin-bottom: 0.6rem;
+}
+
+.services .service-panel li::marker {
+  color: var(--accent-color);
+}
+
+.services .service-panel li ul {
+  margin-top: 0.6rem;
+}
+
+/* Lentelė */
+.services .service-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+.services .service-table caption {
+  caption-side: top;
+  padding: 0 0 1.25rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.services .service-table th {
+  padding: 0.85rem 1rem;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: var(--heading-color);
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.services .service-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+}
+
+.services .service-table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.services .service-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 94%);
+}
+
+.services .service-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.services .service-table td:last-child {
+  color: var(--accent-color);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .services .service-panel {
+    padding: 1.5rem;
+  }
+
+  .services .service-panel h3,
+  .services .service-table caption {
+    font-size: 1.2rem;
+  }
+}
 /*--------------------------------------------------------------
 # Service Details Section
 --------------------------------------------------------------*/
