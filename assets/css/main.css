@@ -1815,6 +1815,65 @@ section,
     font-size: 1.2rem;
   }
 }
+
+/* Medijos įrašai */
+.services .service-media {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.services .service-media iframe {
+  border: 0;
+}
+
+/* Medijos lentelė: trys įrašai vienoje eilutėje */
+.services .media-table th,
+.services .media-table td {
+  width: 33.333%;
+  vertical-align: top;
+}
+
+.services .media-table td {
+  padding: 1.25rem 1rem;
+  border-bottom: 0;
+}
+
+.services .media-table td:last-child {
+  color: inherit;
+  font-weight: inherit;
+  white-space: normal;
+}
+
+.services .media-table audio {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .services .media-table,
+  .services .media-table thead,
+  .services .media-table tbody,
+  .services .media-table tr,
+  .services .media-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .services .media-table thead {
+    display: none;
+  }
+
+  .services .media-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    font-family: var(--heading-font);
+    color: var(--heading-color);
+  }
+}
 /*--------------------------------------------------------------
 # Service Details Section
 --------------------------------------------------------------*/
