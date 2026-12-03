@@ -1,3 +1,7 @@
+/*--------------------------------------------------------------
+# custom.css – papildomi stiliai, keičiantys šablono (main.css) išvaizdą
+# Kraunamas PO main.css (ir po services-extra.css)
+--------------------------------------------------------------*/
 @import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap");
 
 /*--------------------------------------------------------------
@@ -390,4 +394,417 @@ main li a:active,
 
 .services .service-table tbody tr:hover {
   background-color: color-mix(in srgb, var(--accent-color), transparent 82%);
+}
+
+/*--------------------------------------------------------------
+# 10 LD: Įgūdžių pažangos modulis (Skill Kanban)
+--------------------------------------------------------------*/
+.skills-module {
+  --planned-color: #8fa8d8;
+  --learning-color: #f2b84b;
+  --done-color: #4cc38a;
+}
+
+.skills-module.section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+/* --- Kanban lenta: CSS Grid --- */
+.skills-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.kanban-column {
+  --col-color: var(--planned-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  border-top: 4px solid var(--col-color);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.kanban-column[data-status="learning"] { --col-color: var(--learning-color); }
+.kanban-column[data-status="done"] { --col-color: var(--done-color); }
+
+.kanban-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kanban-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--col-color);
+}
+
+.kanban-count {
+  min-width: 2rem;
+  padding: 0.15rem 0.6rem;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 50px;
+  color: var(--col-color);
+  background-color: color-mix(in srgb, var(--col-color), transparent 82%);
+}
+
+.kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  background-color: color-mix(in srgb, var(--surface-color), white 6%);
+  border-left: 4px solid var(--col-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kanban-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.kanban-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.kanban-card-head i {
+  font-size: 1.4rem;
+  color: var(--col-color);
+}
+
+.kanban-card-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.kanban-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-badge,
+.xp-badge {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50px;
+}
+
+.status-badge {
+  color: var(--col-color);
+  background-color: color-mix(in srgb, var(--col-color), transparent 82%);
+  border: 1px solid color-mix(in srgb, var(--col-color), transparent 55%);
+}
+
+.xp-badge {
+  color: var(--heading-color);
+  background-color: color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+/* --- Bendras skydelių stilius --- */
+.module-panel {
+  margin-bottom: 2.5rem;
+  padding: 1.75rem;
+  background-color: var(--surface-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.panel-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+}
+
+/* --- XP santrauka: Flexbox --- */
+.xp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.xp-tile {
+  flex: 1 1 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 65%);
+}
+
+.xp-tile-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.xp-tile-value {
+  font-family: var(--heading-font);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--heading-color);
+}
+
+.xp-tile-text {
+  font-size: 1.7rem;
+  padding-top: 0.45rem;
+}
+
+.xp-tile-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* --- Lygių lentelė --- */
+.level-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.level-table caption {
+  caption-side: top;
+  padding-bottom: 0.75rem;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.level-table th,
+.level-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.level-table thead th {
+  color: var(--contrast-color);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), black 30%), var(--accent-color));
+}
+
+.level-table tbody tr:hover {
+  background-color: color-mix(in srgb, var(--accent-color), transparent 88%);
+}
+
+.level-table tr.current-level td {
+  font-weight: 700;
+  color: var(--heading-color);
+  background-color: color-mix(in srgb, var(--accent-color), transparent 78%);
+}
+
+/* --- XP progreso juosta --- */
+.progress-caption {
+  margin-bottom: 1rem;
+}
+
+.xp-progress {
+  position: relative;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 88%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.xp-progress-fill {
+  width: var(--progress, 0%);
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-color), black 35%), var(--accent-color), color-mix(in srgb, var(--accent-color), white 30%));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-color), transparent 40%);
+  transition: width 1s ease;
+}
+
+.xp-progress-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.xp-progress-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* --- Statistika: Flexbox --- */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-tile {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--default-color), transparent 94%);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-4px);
+  background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.stat-tile i {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+}
+
+.stat-value {
+  font-family: var(--heading-font);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--heading-color);
+}
+
+.stat-label {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 991.98px) {
+  .skills-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*--------------------------------------------------------------
+# Papildoma 1: Paslaugų skilties animuotas gradientinis fonas
+--------------------------------------------------------------*/
+.services.section {
+  background: linear-gradient(-45deg, #0a1b30, #123a5c, #2b2060, #0b4a4e);
+  background-size: 400% 400%;
+  animation: services-gradient 16s ease infinite;
+}
+
+@keyframes services-gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*--------------------------------------------------------------
+# Papildoma 2: Apie skilties animuotos CSS figūros
+--------------------------------------------------------------*/
+.about.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-shapes .shape {
+  position: absolute;
+  display: block;
+  opacity: 0.28;
+}
+
+/* Kvadratas – sukasi */
+.shape-square {
+  top: 10%;
+  left: 3%;
+  width: 90px;
+  height: 90px;
+  border: 5px solid var(--accent-color);
+  border-radius: 14px;
+  animation: shape-rotate 14s linear infinite;
+}
+
+/* Apskritimas – didėja ir mažėja */
+.shape-circle {
+  top: 8%;
+  right: 5%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-color), white 40%), var(--accent-color));
+  animation: shape-scale 5s ease-in-out infinite;
+}
+
+/* Trikampis – plūduriuoja aukštyn ir žemyn */
+.shape-triangle {
+  bottom: 8%;
+  left: 8%;
+  width: 0;
+  height: 0;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-bottom: 84px solid var(--accent-color);
+  animation: shape-float 6s ease-in-out infinite;
+}
+
+/* Žiedas – sukasi priešinga kryptimi */
+.shape-ring {
+  bottom: 10%;
+  right: 10%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 7px dashed var(--accent-color);
+  animation: shape-rotate 9s linear infinite reverse;
+}
+
+@keyframes shape-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shape-scale {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.35); }
+}
+
+@keyframes shape-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-32px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services.section,
+  .about-shapes .shape {
+    animation: none;
+  }
 }
