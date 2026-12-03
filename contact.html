@@ -123,41 +123,81 @@
             </div>
           </div>
 
+
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3> Susisiekite su mumis</h3>
-              <p>Jeigu turite klausimų ar norite susisiekti su mumis, užpildykite žemiau pateiktą formą ir
-                 mes mielai jums atsakysime.</p>
+              <h3>Susisiekite su manimi</h3>
+              <p>Jeigu turite klausimų ar norite susisiekti su mumis, užpildykite žemiau pateiktą formą.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="contact-form" class="contact-form-js" method="post" novalidate>
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Jūsų vardas" required="">
+                    <label for="vardas" class="form-label">Vardas</label>
+                    <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Jūsų vardas" autocomplete="given-name" aria-describedby="vardas-error" required>
+                    <div class="field-error" id="vardas-error"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="pavarde" class="form-label">Pavardė</label>
+                    <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Jūsų pavardė" autocomplete="family-name" aria-describedby="pavarde-error" required>
+                    <div class="field-error" id="pavarde-error"></div>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Jūsų el. paštas" required="">
+                  <div class="col-md-6">
+                    <label for="email" class="form-label">El. paštas</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="vardas@pastas.lt" autocomplete="email" aria-describedby="email-error" required>
+                    <div class="field-error" id="email-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="telefonas" class="form-label">Telefono numeris</label>
+                    <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="+370 6xx xxxxx" inputmode="tel" maxlength="14" autocomplete="tel" aria-describedby="telefonas-error" required>
+                    <div class="field-error" id="telefonas-error"></div>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Tema" required="">
+                    <label for="adresas" class="form-label">Adresas</label>
+                    <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Gatvė, namo nr., miestas" autocomplete="street-address" aria-describedby="adresas-error" required>
+                    <div class="field-error" id="adresas-error"></div>
                   </div>
 
                   <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Tekstas" required=""></textarea>
+                    <fieldset class="rating-fieldset">
+                      <legend>Svetainės įvertinimas (skalė 1–10)</legend>
+                      <div class="row gy-4">
+                    <div class="col-md-4">
+                      <label for="klausimas1" class="form-label">1. Kaip vertinate svetainės dizainą?</label>
+                      <input type="text" id="klausimas1" name="klausimas1" class="form-control rating-input" inputmode="numeric" maxlength="2" placeholder="1–10" aria-describedby="klausimas1-error" required>
+                      <div class="field-error" id="klausimas1-error"></div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="klausimas2" class="form-label">2. Kaip vertinate turinio aiškumą?</label>
+                      <input type="text" id="klausimas2" name="klausimas2" class="form-control rating-input" inputmode="numeric" maxlength="2" placeholder="1–10" aria-describedby="klausimas2-error" required>
+                      <div class="field-error" id="klausimas2-error"></div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="klausimas3" class="form-label">3. Kaip vertinate naudojimo patogumą?</label>
+                      <input type="text" id="klausimas3" name="klausimas3" class="form-control rating-input" inputmode="numeric" maxlength="2" placeholder="1–10" aria-describedby="klausimas3-error" required>
+                      <div class="field-error" id="klausimas3-error"></div>
+                    </div>
+                      </div>
+                    </fieldset>
                   </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Kraunama...</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Jūsų žinutė išsiųsta. Ačiū!</div>
-
-                    <button type="submit" class="btn">Siųsti žinutę</button>
+                  <div class="col-12 form-actions">
+                    <button type="submit" id="submit-btn" class="btn" disabled>Siųsti</button>
+                    <button type="button" id="clear-btn" class="btn btn-clear">Išvalyti</button>
                   </div>
 
                 </div>
               </form>
+
+              <!-- Pateikti duomenys -->
+              <div id="form-output" class="form-output" aria-live="polite" hidden>
+                <h4>Pateikti duomenys</h4>
+                <div id="output-data"></div>
+                <p id="output-average" class="output-average"></p>
+              </div>
 
             </div>
           </div>
@@ -213,6 +253,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

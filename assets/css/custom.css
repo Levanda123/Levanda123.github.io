@@ -808,3 +808,205 @@ main li a:active,
     animation: none;
   }
 }
+
+/*--------------------------------------------------------------
+# Kontaktų forma (11 LD)
+--------------------------------------------------------------*/
+.contact .contact-form-js .form-label {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.contact .contact-form-js .form-control {
+  padding: 0.8rem 1rem;
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--default-color), transparent 94%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 75%);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact .contact-form-js .form-control::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+.contact .contact-form-js .form-control:focus {
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--default-color), transparent 90%);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+.contact .contact-form-js .form-control.is-invalid {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.25);
+  background-image: none;
+}
+
+.contact .contact-form-js .form-control.is-valid {
+  border-color: #4cc38a;
+  background-image: none;
+}
+
+.contact .contact-form-js .field-error {
+  min-height: 1.3rem;
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: #ff8f8f;
+}
+
+.contact .contact-form-js .rating-fieldset {
+  margin: 0;
+  padding: 1.25rem 1.25rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 82%);
+  border-radius: 12px;
+}
+
+.contact .contact-form-js .rating-fieldset legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.6rem;
+  font-size: 1rem;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.contact .contact-form-js .rating-input {
+  text-align: center;
+  max-width: 120px;
+}
+
+.contact .contact-form-js .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Mygtukas „Išvalyti“ */
+.btn.btn-clear {
+  color: var(--accent-color);
+  background: transparent;
+  border: 2px solid var(--accent-color);
+  box-shadow: none;
+}
+
+.btn.btn-clear:hover {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
+
+/* Neaktyvus mygtukas „Siųsti“ */
+.btn:disabled,
+.btn:disabled:hover,
+button[type="submit"]:disabled,
+button[type="submit"]:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  color: var(--contrast-color);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), black 25%), var(--accent-color));
+  border-color: transparent;
+}
+
+/* Pateikti duomenys */
+.contact .form-output {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid var(--accent-color);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+}
+
+.contact .form-output[hidden] {
+  display: none;
+}
+
+.contact .form-output h4 {
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+
+.contact .form-output p {
+  margin-bottom: 0.4rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.contact .form-output .output-average {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  font-weight: 700;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+/*--------------------------------------------------------------
+# 12 LD: interaktyvus Kanban (JavaScript generuojamos kortelės)
+--------------------------------------------------------------*/
+.kanban-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.kanban-list:empty::after {
+  content: "Šioje kategorijoje įgūdžių nėra";
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  border: 2px dashed color-mix(in srgb, var(--default-color), transparent 75%);
+  border-radius: 12px;
+}
+
+.status-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+.status-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--default-color), transparent 92%);
+  border: 1px solid color-mix(in srgb, var(--col-color), transparent 40%);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.status-select:hover,
+.status-select:focus {
+  border-color: var(--col-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--col-color), transparent 75%);
+  outline: none;
+}
+
+.status-select option {
+  color: var(--default-color);
+  background-color: var(--surface-color);
+}
+
+.kanban-card.just-moved {
+  animation: card-arrive 0.7s ease;
+}
+
+@keyframes card-arrive {
+  0%   { transform: scale(0.94); box-shadow: 0 0 0 0 color-mix(in srgb, var(--col-color), transparent 30%); }
+  60%  { transform: scale(1.02); box-shadow: 0 0 0 10px color-mix(in srgb, var(--col-color), transparent 100%); }
+  100% { transform: scale(1);    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kanban-card.just-moved { animation: none; }
+}
